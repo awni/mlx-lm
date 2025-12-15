@@ -315,11 +315,11 @@ class KVCache(_BaseCache):
     def update_and_fetch(self, keys, values):
         prev = self.offset
         if self.keys is None or (prev + keys.shape[2]) > self.keys.shape[2]:
-            B, n_kv_heads, _, k_head_dim = keys.shape
-            v_head_dim = values.shape[3]
+            B, n_k_heads, _, k_head_dim = keys.shape
+            _, n_v_heads, _, v_head_dim = values.shape
             n_steps = (self.step + keys.shape[2] - 1) // self.step
-            k_shape = (B, n_kv_heads, n_steps * self.step, k_head_dim)
-            v_shape = (B, n_kv_heads, n_steps * self.step, v_head_dim)
+            k_shape = (B, n_k_heads, n_steps * self.step, k_head_dim)
+            v_shape = (B, n_v_heads, n_steps * self.step, v_head_dim)
             new_k = mx.zeros(k_shape, keys.dtype)
             new_v = mx.zeros(v_shape, values.dtype)
             if self.keys is not None:
